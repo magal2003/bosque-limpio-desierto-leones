@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bosque Limpio — Parque Nacional Desierto de los Leones | ODS 15</title>
+  <meta name="description" content="Plataforma digital de concientización ambiental, mapeo de puntos estratégicos y guía de separación de residuos para el Parque Nacional Desierto de los Leones (Cuajimalpa, CDMX).">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badges">
+        <span class="badge badge-ods">ODS 15 • Vida de Ecosistemas Terrestres</span>
+        <span class="badge badge-cefodeh">#SOYVOLUNTARIOCEFODEH</span>
+      </div>
+      <h1>Bosque Limpio — Desierto de los Leones</h1>
+      <p class="subtitle">
+        Estrategia digital de mapeo, concientización y gestión responsable de residuos en el Parque Nacional Desierto de los Leones, Alcaldía Cuajimalpa de Morelos, CDMX.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#mapa">Explorar mapa de senderos</a>
+        <a class="btn btn-secondary" href="docs/Guia_Bosque_Limpio_ODS15.pdf" download>Descargar Guía PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section id="mapa" class="section container" aria-labelledby="titulo-mapa">
+      <div class="section-header">
+        <h2 id="titulo-mapa">Mapa de Puntos Estratégicos y Senderos</h2>
+        <p>Consulta las zonas de mayor afluencia, puntos de acopio y recomendaciones «Cero Residuos» antes y durante tu visita (19.3133° N, 99.3105° O).</p>
+      </div>
+
+      <div class="map-filters" role="group" aria-label="Filtrar puntos en el mapa">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos los puntos (4)</button>
+        <button type="button" class="filter-btn" data-filter="acopio">Acopio e información</button>
+        <button type="button" class="filter-btn" data-filter="critico">Zonas críticas de residuos</button>
+      </div>
+
+      <div id="leaflet-map" class="map-box" role="region" aria-label="Mapa interactivo del Parque Nacional Desierto de los Leones"></div>
+    </section>
+
+    <section id="guia" class="section section-alt" aria-labelledby="titulo-guia">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titulo-guia">Guía Técnica de Separación de Residuos</h2>
+          <p>En el bosque, lo que entra en tu mochila debe regresar contigo. Si utilizas contenedores autorizados, separa correctamente:</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card card-organic">
+            <h3>1. Orgánicos</h3>
+            <p>Cáscaras de fruta, restos vegetales y residuos biodegradables.</p>
+            <ul>
+              <li><strong>Regla en bosque:</strong> No los arrojes en senderos; alteran la dieta de la fauna silvestre y atraen plagas.</li>
+            </ul>
+          </article>
+
+          <article class="card card-recyclable">
+            <h3>2. Reciclables</h3>
+            <p>Botellas PET, latas de aluminio, cartón limpio y envases de vidrio.</p>
+            <ul>
+              <li><strong>Regla en bosque:</strong> Vacía líquidos, aplasta envases y llévalos de regreso a un punto de reciclaje. El vidrio puede causar incendios por efecto lupa.</li>
+            </ul>
+          </article>
+
+          <article class="card card-nonrecyclable">
+            <h3>3. No Reciclables</h3>
+            <p>Unicel, envolturas metalizadas, colillas de cigarro, papel higiénico y plásticos de un solo uso.</p>
+            <ul>
+              <li><strong>Regla en bosque:</strong> Evita llevar unicel al parque y deposita todo en bolsa cerrada hasta llegar a casa.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compromiso" class="section container" aria-labelledby="titulo-compromiso">
+      <div class="two-col">
+        <div>
+          <h2 id="titulo-compromiso">Compromiso «Cero Residuos» y Reporte Ciudadano</h2>
+          <p>Registra tu compromiso ambiental como visitante o reporta un punto con acumulación de basura para fortalecer el diagnóstico comunitario.</p>
+
+          <form id="compromiso-form" aria-labelledby="titulo-compromiso" novalidate>
+            <div class="field">
+              <label for="nombre">Nombre o alias <span aria-hidden="true">*</span></label>
+              <input type="text" id="nombre" name="nombre" required minlength="2" autocomplete="name" enterkeyhint="next">
+            </div>
+
+            <div class="field">
+              <label for="zona">Zona visitada o de interés <span aria-hidden="true">*</span></label>
+              <select id="zona" name="zona" required>
+                <option value="">Selecciona una zona...</option>
+                <option value="Ex Convento">Ex Convento</option>
+                <option value="Cruz Blanca">Cruz Blanca</option>
+                <option value="Zona de Peteretes">Zona de Peteretes</option>
+                <option value="Senderos Principales / Manantiales">Senderos Principales / Manantiales</option>
+              </select>
+            </div>
+
+            <fieldset class="field">
+              <legend>Tipo de participación <span aria-hidden="true">*</span></legend>
+              <div class="radio-row">
+                <input type="radio" id="tipo-compromiso" name="tipo" value="Compromiso Cero Residuos" checked>
+                <label for="tipo-compromiso">Compromiso «Cero Residuos»</label>
+              </div>
+              <div class="radio-row">
+                <input type="radio" id="tipo-reporte" name="tipo" value="Reporte de punto crítico">
+                <label for="tipo-reporte">Reporte de punto crítico</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="comentario">Testimonio o detalle breve <span aria-hidden="true">*</span></label>
+              <textarea id="comentario" name="comentario" rows="3" required minlength="5" aria-describedby="comentario-ayuda"></textarea>
+              <span id="comentario-ayuda" class="hint">Ejemplo: «Me comprometo a regresar con mis residuos en mi próxima visita».</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Registrar compromiso / generar reporte</button>
+            <div id="form-status" class="status-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="qr-card" aria-label="Código QR de acceso rápido">
+          <h3>Acceso Móvil y Difusión</h3>
+          <p>Escanea este código QR para abrir la plataforma en el bosque o compartirla en grupos de WhatsApp.</p>
+          <img src="assets/qr-bosque-limpio.png" alt="Código QR de la plataforma Bosque Limpio Desierto de los Leones" width="200" height="200">
+          <p class="small-note">Proyecto de Servicio Social Individual • CEFODEH A.C.</p>
+          <a class="btn btn-secondary" href="docs/Guia_Bosque_Limpio_ODS15.pdf" download>Descargar Kit PDF (ODS 15)</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Bosque Limpio — Desierto de los Leones</strong> • Proyecto de Responsabilidad Social (ODS 15)</p>
+      <p>Voluntario: Pedro Iván Almaraz Galindo • Universidad del Valle de México (UVM) Campus Reforma • CEFODEH A.C. (2026)</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
